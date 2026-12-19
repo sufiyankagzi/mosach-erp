@@ -74,8 +74,8 @@ export default function Dashboard() {
 
   const [search, setSearch] = useState("");
 
-  const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
+  // const [currentPage, setCurrentPage] = useState(1);
+  // const [pageSize, setPageSize] = useState(10);
 
   // ====================================================
   // FETCH DATA
@@ -108,7 +108,7 @@ export default function Dashboard() {
         setToCutRows([]);
       }
 
-      setCurrentPage(1);
+      // setCurrentPage(1);
     } catch (err) {
       console.error("Dashboard API Error:", err);
 
@@ -128,9 +128,9 @@ export default function Dashboard() {
     fetchData();
   }, [fetchData]);
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [search, pageSize]);
+  // useEffect(() => {
+  //   setCurrentPage(1);
+  // }, [search, pageSize]);
 
   // ====================================================
   // SKU WISE SUMMARY
@@ -374,19 +374,19 @@ export default function Dashboard() {
   // PAGINATION
   // ====================================================
 
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filteredSummary.length / pageSize)
-  );
+  // const totalPages = Math.max(
+  //   1,
+  //   Math.ceil(filteredSummary.length / pageSize)
+  // );
 
-  const safePage = Math.min(currentPage, totalPages);
+  // const safePage = Math.min(currentPage, totalPages);
 
-  const startIndex = (safePage - 1) * pageSize;
+  // const startIndex = (safePage - 1) * pageSize;
 
-  const pageRows = filteredSummary.slice(
-    startIndex,
-    startIndex + pageSize
-  );
+  // const pageRows = filteredSummary.slice(
+  //   startIndex,
+  //   startIndex + pageSize
+  // );
 
   // ====================================================
   // SUMMARY CARD
@@ -552,7 +552,7 @@ export default function Dashboard() {
 
             </div>
 
-            <div className="flex items-center justify-between sm:justify-end gap-2 text-sm text-gray-600">
+            {/* <div className="flex items-center justify-between sm:justify-end gap-2 text-sm text-gray-600">
 
               <span>Rows per page:</span>
 
@@ -571,7 +571,7 @@ export default function Dashboard() {
                 ))}
               </select>
 
-            </div>
+            </div> */}
 
           </div>
 
@@ -587,14 +587,14 @@ export default function Dashboard() {
 <table className="w-full table-fixed text-sm text-left">
 
   <colgroup>
-    <col style={{ width: "7%" }} />
-    <col style={{ width: "34%" }} />
-    <col style={{ width: "19%" }} />
-    <col style={{ width: "20%" }} />
-    <col style={{ width: "20%" }} />
+    <col style={{ width: "10%" }} />
+    <col style={{ width: "40%" }} />
+    <col style={{ width: "18%" }} />
+    <col style={{ width: "16%" }} />
+    <col style={{ width: "16%" }} />
   </colgroup>
 
-  <thead className="bg-gray-50 text-gray-600">
+  {/* <thead className="bg-gray-50 text-gray-600">
     <tr>
       <th className="pl-2 pr-0 sm:px-3 py-3 font-semibold whitespace-nowrap">
         #
@@ -619,7 +619,34 @@ export default function Dashboard() {
         <span className="hidden sm:inline">Inline Carton</span>
       </th>
     </tr>
-  </thead>
+  </thead> */}
+
+  <thead className="bg-gray-50 text-gray-600">
+  <tr>
+    <th className="px-2 py-3 text-center font-bold text-xs sm:text-sm whitespace-nowrap">
+      #
+    </th>
+
+    <th className="px-2 py-3 text-left font-bold text-xs sm:text-sm">
+      SKU
+    </th>
+
+    <th className="px-2 py-3 text-right font-bold text-xs sm:text-sm">
+      <span className="block sm:hidden">TO<br />CUT</span>
+      <span className="hidden sm:block">To Cut</span>
+    </th>
+
+    <th className="px-2 py-3 text-right font-bold text-xs sm:text-sm">
+      <span className="block sm:hidden">UPPER<br />STORE</span>
+      <span className="hidden sm:block">Upper Store Carton</span>
+    </th>
+
+    <th className="px-2 py-3 text-right font-bold text-xs sm:text-sm">
+      <span className="block sm:hidden">INLINE<br />CARTON</span>
+      <span className="hidden sm:block">Inline Carton</span>
+    </th>
+  </tr>
+</thead>
 
   <tbody className="divide-y divide-gray-100">
 
@@ -629,21 +656,23 @@ export default function Dashboard() {
           Loading data...
         </td>
       </tr>
-    ) : pageRows.length === 0 ? (
+    ) : filteredSummary.length === 0 ? (
       <tr>
         <td colSpan={5} className="px-2 py-10 text-center text-gray-400">
           No records found
         </td>
       </tr>
     ) : (
-      pageRows.map((item, index) => (
+      // pageRows.map((item, index) => (
+        filteredSummary.map((item, index) => (
         <tr
           key={item.sku}
           className="hover:bg-teal-50/40 transition-colors"
         >
 
           <td className="pl-2 pr-0 sm:px-3 py-3 text-gray-500 whitespace-nowrap">
-            {startIndex + index + 1}
+            {/* {startIndex + index + 1} */}
+            {index + 1}
           </td>
 
           <td className="pl-1 pr-0 sm:px-3 py-3 font-semibold text-[#0A4B57] whitespace-nowrap overflow-hidden">
@@ -705,7 +734,7 @@ export default function Dashboard() {
 
           {/* PAGINATION */}
 
-          {!loading && filteredSummary.length > 0 && (
+          {/* {!loading && filteredSummary.length > 0 && (
 
             <div className="px-4 sm:px-5 py-4 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4">
 
@@ -774,7 +803,7 @@ export default function Dashboard() {
 
             </div>
 
-          )}
+          )} */}
 
         </div>
 
