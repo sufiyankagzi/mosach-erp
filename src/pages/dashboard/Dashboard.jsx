@@ -622,27 +622,27 @@ export default function Dashboard() {
     </tr>
   </thead> */}
 
- <thead className="text-gray-600">
+<thead className="text-gray-600">
   <tr>
-    <th className="sticky top-16 z-30 bg-gray-50 px-2 py-3 text-center font-bold text-xs sm:text-sm whitespace-nowrap">
+    <th className="sticky top-[220px] z-20 bg-gray-100 px-2 py-3 text-center font-bold text-xs sm:text-sm whitespace-nowrap">
       #
     </th>
 
-    <th className="sticky top-16 z-30 bg-gray-50 px-2 py-3 text-left font-bold text-xs sm:text-sm">
+    <th className="sticky top-[220px] z-20 bg-gray-100 px-2 py-3 text-left font-bold text-xs sm:text-sm">
       SKU
     </th>
 
-    <th className="sticky top-16 z-30 bg-gray-50 px-2 py-3 text-right font-bold text-xs sm:text-sm">
+    <th className="sticky top-[220px] z-20 bg-gray-100 px-2 py-3 text-right font-bold text-xs sm:text-sm">
       <span className="block sm:hidden">TO<br />CUT</span>
       <span className="hidden sm:block">To Cut</span>
     </th>
 
-    <th className="sticky top-16 z-30 bg-gray-50 px-2 py-3 text-right font-bold text-xs sm:text-sm">
+    <th className="sticky top-[220px] z-20 bg-gray-100 px-2 py-3 text-right font-bold text-xs sm:text-sm">
       <span className="block sm:hidden">UPPER<br />STORE</span>
       <span className="hidden sm:block">Upper Store Carton</span>
     </th>
 
-    <th className="sticky top-16 z-30 bg-gray-50 px-2 py-3 text-right font-bold text-xs sm:text-sm">
+    <th className="sticky top-[220px] z-20 bg-gray-100 px-2 py-3 text-right font-bold text-xs sm:text-sm">
       <span className="block sm:hidden">INLINE<br />CARTON</span>
       <span className="hidden sm:block">Inline Carton</span>
     </th>
@@ -651,28 +651,51 @@ export default function Dashboard() {
 
   <tbody className="divide-y divide-gray-100">
 
-    {loading ? (
-      <tr>
-        <td colSpan={5} className="px-2 py-10 text-center text-gray-500">
-          Loading data...
+  {loading ? (
+    <tr>
+      <td colSpan={5} className="px-2 py-10 text-center text-gray-500">
+        Loading data...
+      </td>
+    </tr>
+  ) : filteredSummary.length === 0 ? (
+    <tr>
+      <td colSpan={5} className="px-2 py-10 text-center text-gray-400">
+        No records found
+      </td>
+    </tr>
+  ) : (
+    <>
+      {/* TOP TOTAL ROW */}
+
+      <tr className="sticky top-[260px] z-20 bg-[#EAF5F5] border-b-2 border-[#0A4B57] shadow-sm">
+
+        <td colSpan={2} className="px-2 py-3 font-extrabold text-gray-800">
+          TOTAL
         </td>
-      </tr>
-    ) : filteredSummary.length === 0 ? (
-      <tr>
-        <td colSpan={5} className="px-2 py-10 text-center text-gray-400">
-          No records found
+
+        <td className="px-2 py-3 text-right font-extrabold text-[#0A4B57]">
+          {formatNumber(totals.toCut)}
         </td>
+
+        <td className="px-2 py-3 text-right font-extrabold text-green-700">
+          {formatNumber(totals.receivedCarton)}
+        </td>
+
+        <td className="px-2 py-3 text-right font-extrabold text-orange-700">
+          {formatNumber(totals.pendingCarton)}
+        </td>
+
       </tr>
-    ) : (
-      // pageRows.map((item, index) => (
-        filteredSummary.map((item, index) => (
+
+      {/* ALL SKU ROWS */}
+
+      {filteredSummary.map((item, index) => (
         <tr
           key={item.sku}
           className="hover:bg-teal-50/40 transition-colors"
         >
 
           <td className="pl-2 pr-0 sm:px-3 py-3 text-gray-500 whitespace-nowrap">
-            {/* {startIndex + index + 1} */}
             {index + 1}
           </td>
 
@@ -695,10 +718,11 @@ export default function Dashboard() {
           </td>
 
         </tr>
-      ))
-    )}
+      ))}
+    </>
+  )}
 
-  </tbody>
+</tbody>
 
   {!loading && filteredSummary.length > 0 && (
     <tfoot className="bg-gray-50 border-t-2 border-gray-200">
