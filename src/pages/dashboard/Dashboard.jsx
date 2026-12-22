@@ -515,7 +515,7 @@ export default function Dashboard() {
 
           {/* TABLE HEADER */}
 
-          <div className="px-4 sm:px-5 py-4 bg-[#0A4B57] text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="sticky top-16 z-40 px-4 sm:px-5 py-4 bg-[#0A4B57] text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-md">
 
             <div>
               <h2 className="text-lg font-bold">
@@ -535,7 +535,7 @@ export default function Dashboard() {
 
           {/* SEARCH */}
 
-          <div className="px-3 sm:px-5 py-4 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="sticky top-[145px] z-30 px-3 sm:px-5 py-4 border-b border-gray-100 bg-white shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
 
             <div className="relative w-full sm:max-w-md">
 
