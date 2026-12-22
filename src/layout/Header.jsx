@@ -35,7 +35,8 @@ const Header = ({ setIsOpen }) => {
   const initial = username.charAt(0).toUpperCase();
 
   return (
-    <header className="h-16 bg-white shadow flex items-center justify-between px-4 sm:px-6">
+    // <header className="h-16 bg-white shadow flex items-center justify-between px-4 sm:px-6">
+    <header className="sticky top-0 z-50 h-16 w-full bg-white shadow flex items-center justify-between px-4 sm:px-6">
 
       {/* Left Side */}
       <div className="flex items-center gap-3">

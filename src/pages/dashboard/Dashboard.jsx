@@ -510,7 +510,8 @@ export default function Dashboard() {
 
         {/* SKU SUMMARY */}
 
-        <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+        
+        <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-visible">
 
           {/* TABLE HEADER */}
 
@@ -581,7 +582,7 @@ export default function Dashboard() {
 
 <div className="px-2 sm:px-5 py-3">
 
-  <div className="w-full rounded-lg border border-gray-200 overflow-hidden">
+  <div className="w-full rounded-lg border border-gray-200 overflow-visible">
 
 
 <table className="w-full table-fixed text-sm text-left">
@@ -621,27 +622,27 @@ export default function Dashboard() {
     </tr>
   </thead> */}
 
-  <thead className="bg-gray-50 text-gray-600">
+ <thead className="text-gray-600">
   <tr>
-    <th className="px-2 py-3 text-center font-bold text-xs sm:text-sm whitespace-nowrap">
+    <th className="sticky top-16 z-30 bg-gray-50 px-2 py-3 text-center font-bold text-xs sm:text-sm whitespace-nowrap">
       #
     </th>
 
-    <th className="px-2 py-3 text-left font-bold text-xs sm:text-sm">
+    <th className="sticky top-16 z-30 bg-gray-50 px-2 py-3 text-left font-bold text-xs sm:text-sm">
       SKU
     </th>
 
-    <th className="px-2 py-3 text-right font-bold text-xs sm:text-sm">
+    <th className="sticky top-16 z-30 bg-gray-50 px-2 py-3 text-right font-bold text-xs sm:text-sm">
       <span className="block sm:hidden">TO<br />CUT</span>
       <span className="hidden sm:block">To Cut</span>
     </th>
 
-    <th className="px-2 py-3 text-right font-bold text-xs sm:text-sm">
+    <th className="sticky top-16 z-30 bg-gray-50 px-2 py-3 text-right font-bold text-xs sm:text-sm">
       <span className="block sm:hidden">UPPER<br />STORE</span>
       <span className="hidden sm:block">Upper Store Carton</span>
     </th>
 
-    <th className="px-2 py-3 text-right font-bold text-xs sm:text-sm">
+    <th className="sticky top-16 z-30 bg-gray-50 px-2 py-3 text-right font-bold text-xs sm:text-sm">
       <span className="block sm:hidden">INLINE<br />CARTON</span>
       <span className="hidden sm:block">Inline Carton</span>
     </th>
